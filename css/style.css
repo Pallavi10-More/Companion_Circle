@@ -1,0 +1,755 @@
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600&display=swap');
+
+
+:root{
+    --yellow:#ffd700;
+    --black:#240f40;
+    --light-color:#666;
+    --box-shadow:0 .5rem 1.5rem rgba(0, 0, 0, 0.1);
+    --border:.2rem solid rgba(0, 0, 0, 0.1);
+    --outline:.1rem solid rgba(0,0,0,.1);
+    --outline-hover:.2rem solid var(--black);
+}
+*{
+    font-family: 'Poppins', sans-serif;
+    margin:0; padding:0;
+    box-sizing: border-box;
+    outline: none; border: none;
+    text-decoration: none;
+    text-transform: capitalize;
+    transition: all .2s linear;
+}
+
+html{
+    font-size: 62.5%;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    scroll-padding-top: 7rem;
+}
+body{
+    background: #eee;
+}
+
+section{
+    padding: 2rem 9%;
+}
+
+.heading{
+    text-align: center;
+    padding: 2rem 0;
+    padding-bottom: 3rem;
+    font-size: 3.5rem;
+    color: var(--black);
+}
+
+.heading span{
+    background: var(--yellow);
+    color: #fff;
+    display: inline-block;
+    padding: 1rem 2rem;
+    clip-path: polygon(100% 0,93% 50%, 100% 99%,0% 100%,7% 50%,0% 0%);
+}
+
+.btn{
+    margin-top: 1rem;
+    display: inline-block;
+    padding: .8rem 3rem;
+    font-size: 1.7rem;
+    border-radius: .5rem;
+    border: .2rem solid var(--black);
+    color: var(--black);
+    cursor: pointer;
+    background: none;
+}
+
+.btn:hover{
+
+    background: var(--yellow);
+    color: #fff;
+}
+/* ----------------------------------------------------header section------------------------------------------------------------------- */
+.header{
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 9%;
+    background: #fff;
+    box-shadow: var(--box-shadow);
+}
+
+.header .logo{
+    font-size: 2.5rem;
+    font-weight: bolder;
+    color: var(--black);
+}
+
+.header .logo i{
+    color: var(--yellow);
+}
+
+.header .navbar a{
+    font-size: 1.7rem;
+    margin: 0 1rem;
+    color: black;
+}
+
+.header .navbar a:hover{
+    color:var(--yellow) ;
+}
+
+.header .icons div{
+    height: 4.5rem;
+    width: 12rem;
+    line-height: 4.5rem;
+    border-radius: .5rem;
+    background: #eee;
+    color: var(--black);
+    font-size: 2rem;
+    margin-left: .3rem;
+    cursor: pointer;
+    text-align: center;
+    
+}
+
+
+
+.header .icons .login-btn a {
+    
+    color: #ffd700;
+    padding: 8px 16px;
+    border-radius: 5px;
+    text-decoration: none;
+}
+
+
+
+.header .icons div:hover{
+    background: #2F4F4F;
+   
+}
+
+
+.header .login-form {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-20px);
+    transition: opacity 0.4s, transform 0.4s;
+}
+
+.header .login-form.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+ /* Pop-up Form Styles */
+ .popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40%;
+    background: #f8f9fa;
+    padding: 20px;
+    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    z-index: 1000;
+}
+
+.popup h3 {
+    text-align: center;
+    color: #007bff;
+}
+
+.popup input, .popup select, .popup textarea {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.popup button {
+    width: 100%;
+    background: #007bff;
+    color: white;
+    border: none;
+    padding: 10px;
+    margin-top: 10px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+.popup button:hover {
+    background: #0056b3;
+}
+
+.close-btn {
+    float: right;
+    font-size: 20px;
+    cursor: pointer;
+    color: red;
+}
+/* ----------------------------------------------------header section------------------------------------------------------------------- */
+
+/* ----------------------------------------------------header(menu btn)------------------------------------------------------------------- */
+
+#menu-btn{
+    display: none;
+}
+
+.header .navbar.active{
+    right: 2rem;
+    transition: .4s linear
+}
+
+/* ----------------------------------------------------header(menu btn)------------------------------------------------------------------- */
+
+
+
+/* ----------------------------------------------------header(login btn)------------------------------------------------------------------- */
+.header .login-form{
+position: absolute;
+top:110%; right: -110%;
+width: 35rem;
+box-shadow: var(--box-shadow);
+padding: 2rem;
+border-radius: 1rem;
+background: #fff;
+text-align: center;
+}
+
+.header .login-form.active{
+    right: 2rem;
+    transition: .4s linear;
+}
+
+.header .login-form h3{
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    color:var(--black) ;
+}
+
+.header .login-form .box{
+    width: 100%;
+    margin: .7rem 0;
+    background: #eee ;
+    border-radius: .5rem;
+    padding: 1rem;
+    font-size: 1.6rem;
+    color: var(--black);
+    text-transform: none;
+}
+
+.header .login-form p{
+    font-size: 1.4rem;
+    padding: .5rem 0;
+    color: var(--light-color);
+}
+
+.header .login-form p a{
+    color: var(--yellow);
+    text-decoration:underline ;
+}
+
+/* ----------------------------------------------------header(login btn)------------------------------------------------------------------- */
+
+
+/* ----------------------------------------------------header(register btn)---------------------------------------------------------------- */
+    .header .register-form{
+    position: absolute;
+    top:110%; right: -110%;
+    width: 35rem;
+    box-shadow: var(--box-shadow);
+    padding: 2rem;
+    border-radius: 1rem;
+    background: #fff;
+    text-align: center;
+    }
+    
+    .header .register-form.active{
+        right: 2rem;
+        transition: .4s linear;
+    }
+    
+    .header .register-form h3{
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        color:var(--black) ;
+    }
+    
+    .header .register-form .box{
+        width: 100%;
+        margin: .7rem 0;
+        background: #eee ;
+        border-radius: .5rem;
+        padding: 1rem;
+        font-size: 1.6rem;
+        color: var(--black);
+        text-transform: none;
+    }
+
+    .header .register-form p{
+        font-size: 1.4rem;
+        padding: .5rem 0;
+        color: var(--light-color);
+    }
+    
+    .header .register-form p a{
+        color: var(--yellow);
+        text-decoration:underline ;
+    }
+    
+/* -----------------------------------------------------header (register btn)--------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------- home section ----------------------------------------------------------------------------- */
+.home{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    background: url(../cep_images/frienship.jpg)no-repeat;
+    background-position: center;
+    background-size: cover;
+    padding-top: 10rem;
+    padding-bottom: 10rem;
+}
+
+.home .content{
+    text-align: center;
+    width: 60rem;
+}
+
+.home .content h3{
+    color: var(--black);
+    font-size: 3rem;
+}
+
+.home .content h3 span{
+    color: var(--yellow);
+}
+
+.home .content p{
+    color: var(--black);
+    font-size: 1.7rem;
+    padding: 1rem 0;
+    line-height: 1.8;
+
+}
+
+.home .content a:hover{
+color: #2F4F4F;
+}
+.home .content .btn{
+    color: black;
+    background-color: var(--yellow);
+}
+.home .content .btn:hover{
+    color: #2F4F4F;
+    
+}
+
+
+/* ---------------------------------------------------- home ----------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------- chats section ----------------------------------------------------------------------------- */
+.chats .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem,1fr));
+    gap:1.7rem
+}
+
+.chats .box-container .box{
+    padding: 2rem 1rem;
+    background: #fff;
+    outline: var(--outline);
+    outline-offset: -1rem;
+    text-align: center;
+    box-shadow: var(--box-shadow);
+}
+
+.chats .box-container .box:hover{
+    outline: var(--outline-hover);
+    outline-offset: 0rem;
+}
+
+.chats .box-container .box img{
+    margin: 1rem 0;
+    height: 25rem;
+}
+
+.chats .box-container .box h3{
+    font-size: 2rem;
+    line-height: 1.8rem;
+    color: var(--black);
+}
+
+.chats .box-container .box p{
+    font-size: 1.7rem;
+    line-height: 1.8rem;
+    color: var(--light-color);
+    padding: 1rem 0;
+}
+/* ---------------------------------------------------- chats section ----------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------- aboutus section ----------------------------------------------------------------------------- */
+
+.aboutus .aboutus-slider{
+    padding: 1rem;
+}
+
+.aboutus .aboutus-slider:first-child{
+    padding: 2rem;   
+}
+
+.aboutus .aboutus-slider .box{
+    background:#fff ;
+    border-radius: .3rem;
+    text-align: center;
+    padding: 15px 20px;
+    outline-offset: -1rem;
+    outline: var(--outline);
+    box-shadow: var(--box-shadow);
+    transition: .2s linear;
+}
+
+.aboutus .aboutus-slider .box:hover{
+    outline-offset: 0rem;
+    outline: var(--outline-hover);
+}
+
+.aboutus .aboutus-slider .box img{
+    height: 20rem;
+}
+
+.aboutus .aboutus-slider .box h3{
+    font-size: 2.5rem;
+    color: var(--black);
+}
+
+
+/* ---------------------------------------------------- aboutus section ----------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------- categories section ----------------------------------------------------------------------------- */
+
+.myguide .myguide-slider{
+    padding: 1rem;
+}
+
+.myguide .myguide-slider:first-child{
+    padding: 2rem;   
+}
+
+.myguide .myguide-slider .box{
+    background:#fff ;
+    border-radius: .3rem;
+    text-align: center;
+    padding: 15px 20px;
+    outline-offset: -1rem;
+    outline: var(--outline);
+    box-shadow: var(--box-shadow);
+    transition: .2s linear;
+    width: 20rem;
+    height: 15rem;
+}
+
+.myguide .myguide-slider .box:hover{
+    outline-offset: 0rem;
+    outline: var(--outline-hover);
+}
+
+.myguide .myguide-slider .box img{
+    height: 20rem;
+}
+
+.myguide .myguide-slider .box h3{
+    font-size: 2.5rem;
+    color: var(--black);
+}
+
+/* ---------------------------------------------------- categories section ----------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------- review section ----------------------------------------------------------------------------- */
+
+ .review .review-slider{ 
+    padding: 1rem;
+}
+
+.review .review-slider .box{
+    background:#fff ;
+    border-radius: .5rem;
+    text-align: center;
+    padding: 3rem 2rem;
+    outline-offset: -1rem;
+    outline: var(--outline);
+    box-shadow: var(--box-shadow);
+    transition: .2s linear;
+    height: 25rem;
+    width: 15rem;
+}
+
+.review .review-slider .box:hover{
+    outline: var(--outline-hover);
+    outline-offset: 0rem;
+}
+
+.review .review-slider .box img{
+    height: 15rem;
+    width: 15rem;
+    border-radius: 50%;
+}
+
+.review .review-slider .box p{
+    padding: 1rem 0;
+    line-height: 1.8;
+    color: var(--light-color);
+    font-size: 1.5rem;
+}
+
+.review .review-slider .box h3{
+    padding-bottom: .5rem;
+    color: var(--black);
+    font-size: 2.2rem;
+}
+
+.review .review-slider .box .stars i{
+    color: var(--yellow);
+    font-size: 1.7rem;
+} 
+
+/* ---------------------------------------------------- review section ----------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------- blogs section ----------------------------------------------------------------------------- */
+
+.blogs .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30rem,1fr));
+    gap:1.5rem
+}
+
+.blogs .box-container .box{
+    overflow: hidden;
+    background: #fff;
+    box-shadow: var(--box-shadow);
+    border-radius: .5rem;
+}
+
+.blogs .box-container .box img{
+    height: 25rem;
+    width: 100%;
+    object-fit: cover;
+}
+
+.blogs .box-container .box .content{
+    padding: 2rem;
+}
+
+.blogs .box-container .box .content .icons{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 1.5rem;
+    margin-bottom: 1rem;
+    border-bottom: var(--border);
+}
+
+.blogs .box-container .box .content .icons a{
+    color:var(--light-color);
+    font-size: 1.5rem;
+}
+
+.blogs .box-container .box .content .icons a:hover{
+    color: var(--black);
+}
+
+.blogs .box-container .box .content .icons a i{
+    color:var(--yellow);
+    padding-right: .5rem;
+}
+
+.blogs .box-container .box .content h3{
+    font-size: 2.2rem;
+    line-height: 1.8;
+    color: var(--black);
+    padding: .5rem 0;
+}
+
+.blogs .box-container .box .content p{
+    font-size: 1.5rem;
+    line-height: 1.8rem;
+    color: var(--light-color);
+    padding: .5rem 0;
+}
+
+/* ---------------------------------------------------- blogs section ----------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------- footer section ----------------------------------------------------------------------------- */
+
+.footer{
+    background: #fff;
+}
+
+.footer .box-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(25rem,1fr));
+    gap:1.5rem
+}
+
+.footer .box-container .box h3{
+    font-size: 2.5rem;
+    color: var(--black);
+    padding: 1rem 0;
+}
+
+.footer .box-container .box h3 i{
+    color: var(--yellow);
+}
+
+.footer .box-container .box .links{
+    display: block;
+    font-size: 1.5rem;
+    color: var(--light-color);
+    padding: 1rem 0;
+}
+
+.footer .box-container .box .links i{
+    color: var(--yellow);
+    padding-right: .5rem;
+}
+
+.footer .box-container .box .links:hover i{
+    padding-right:2rem;
+}
+
+.footer .box-container .box p{
+    line-height: 1.8;
+    font-size: 1.5rem;
+    color: var(--light-color);
+    padding: 1rem 0;
+}
+
+.footer .box-container .box .share a{
+    height: 4rem;
+    width: 4rem;
+    line-height: 4rem;
+    border-radius:.5rem;
+    font-size: 2rem;
+    color: var(--black);
+    margin-left: .2rem;
+    background: #eee;
+    text-align: center;
+}
+
+.footer .box-container .box .share a:hover{
+    background: var(--yellow);
+    color: #fff;
+}
+
+.footer .box-container .box .email{
+    width: 100%;
+    margin: .7rem 0;
+    padding: 1rem;
+    border-radius: .5rem;
+    background: #eee;
+    font-size: 1.6rem;
+    color: var(--black);
+    text-transform: none;
+}
+
+.footer .box-container .box .payment-img{
+    margin-top: 2rem;
+    height: 15rem;
+}
+
+.footer .credit{
+    text-align: center;
+    margin-top: 2rem;
+    padding:1rem;
+    padding-top: 2.5rem;
+    font-size: 2rem;
+    color: var(--black);
+    border-top: var(--border);
+}
+
+.footer .credit span{
+    color: var(--yellow);
+}
+
+/* ---------------------------------------------------- footer section ----------------------------------------------------------------------------- */
+
+
+
+
+
+
+
+
+/* ---------------------------------------------------- meta queries ----------------------------------------------------------------------------- */
+
+@media (max-width: 991px){
+
+    html{
+        font-size: 55%;
+        
+    }
+    .header{
+        padding: 2rem;
+    }
+
+    section{
+        padding: 2rem;
+    }
+
+    .footer{
+        text-align: center;
+    }
+}
+
+@media(max-width:768px){
+
+    #menu-btn{
+        display: inline-block;
+    }
+    
+    .header .search-form{
+        width: 90%;
+    }
+
+    .header .navbar{
+        position: absolute;
+        top: 110%; right: -110%;
+        width: 30rem;
+        box-shadow: var(--box-shadow);
+        border-radius: .5rem ;
+        background: #fff;
+    }
+
+    .header .navbar .active{
+        right: 2rem;
+        transition: 4s linear;
+    }
+
+    .header .navbar a{
+        font-size: 2rem;
+        margin: 2rem 2.5rem;
+        display: block;
+    }
+}
+
+@media(max-width:450px){
+
+    html{
+        font-size: 50%;
+        
+    }
+
+    .heading{
+        font-size: 2.5rem;
+    }
+}
+
+/* ---------------------------------------------------- meta queries ----------------------------------------------------------------------------- */
